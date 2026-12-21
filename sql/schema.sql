@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 -- Supprimer la base de démonstration si elle existe.
 DROP DATABASE IF EXISTS skillnest;
 -- Créer la base SkillNest.

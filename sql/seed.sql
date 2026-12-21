@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 -- Ajouter les six catégories.
 INSERT INTO categories (name, description)
 VALUES
