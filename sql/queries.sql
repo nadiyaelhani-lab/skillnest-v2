@@ -40,3 +40,10 @@ INNER JOIN enrollments e ON u.id = e.user_id
 WHERE u.role = 'apprenant'
 GROUP BY u.id, u.name
 HAVING COUNT(e.id) >= 2;
+
+-- US 10 : Comparer le compteur de la V1 avec les inscriptions réelles.
+SELECT c.id, c.title, c.enrolled AS students_count, COUNT(e.id) AS inscrits
+FROM courses c
+LEFT JOIN enrollments e ON c.id = e.course_id
+GROUP BY c.id, c.title, c.enrolled
+ORDER BY c.id;
