@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim(is_string($_POST['email'] ?? null) ? $_POST['email'] : '');
     $mdp = trim(is_string($_POST['password'] ?? null) ? $_POST['password'] : '');
 
+    // vérifier le nom, l’email et le mot de passe
     if ($nom === '' || mb_strlen($nom) > 100) {
         $erreurs[] = 'Le nom doit contenir entre 1 et 100 caractères.';
     }
@@ -21,9 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreurs[] = 'Le mot de passe doit contenir au moins 8 caractères.';
     }
 
+    // créer le compte avec un mot de passe haché
     if (!$erreurs) {
         try {
-            $stmt = $pdo->prepare('INSERT INTO users (name, email, password) VALUES (:nom, :email, :mdp)');
+            $stmt = $pdo->prepare('insert into users (name, email, password) values (:nom, :email, :mdp)');
             $stmt->execute([
                 'nom' => $nom,
                 'email' => $email,

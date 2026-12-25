@@ -1,22 +1,22 @@
-SET NAMES utf8mb4;
--- Ajouter les six catégories.
-INSERT INTO categories (name, description)
-VALUES
+set names utf8mb4;
+-- ajouter les six catégories
+insert into categories (name, description)
+values
     ('Development', 'Web and software development'),
     ('Architecture', 'Software and system architecture'),
     ('Engineering', 'Engineering and technical skills'),
-    ('Marketing', NULL),
+    ('Marketing', null),
     ('Data Analysis', 'Data analysis and visualization'),
     ('Management', 'Project and team management');
 
     
--- Ajouter les cours avec des notes fictives pour tester le classement.
-INSERT INTO courses (
+-- ajouter les cours avec des notes fictives pour tester le classement
+insert into courses (
     title, description, instructor, level,
     language, duration, price, status,
     publication_date, category_id, note
 )
-VALUES
+values
 ('HTML', 'Building webpages structure', 'Meryem Chabbi', 'debutant', 'ar', 10, 0, 'publie', '2026-09-15', 1, 4.0),
 
 ('CSS', 'Styling web pages', 'Meryem Chabbi', 'debutant', 'fr', 12, 0, 'publie', '2026-09-20', 1, 4.2),
@@ -25,7 +25,7 @@ VALUES
 
 ('PHP', 'Backend development', 'Ahmed Alami', 'intermediaire', 'fr', 30, 400, 'publie', '2026-10-05', 1, 4.1),
 
-('React', 'Frontend development', 'Meryem Chabbi', 'avance', 'en', 35, 500, 'brouillon', NULL, 1, NULL),
+('React', 'Frontend development', 'Meryem Chabbi', 'avance', 'en', 35, 500, 'brouillon', null, 1, null),
 
 ('Software Architecture', 'Software design principles', 'Sara Amrani', 'avance', 'en', 30, 600, 'publie', '2026-09-12', 2, 4.6),
 
@@ -33,7 +33,7 @@ VALUES
 
 ('Design Patterns', 'Reusable software solutions', 'Youssef Karim', 'avance', 'en', 20, 350, 'publie', '2026-11-01', 2, 4.5),
 
-('Microservices', 'Distributed architecture', 'Youssef Karim', 'avance', 'fr', 40, 700, 'brouillon', NULL, 2, NULL),
+('Microservices', 'Distributed architecture', 'Youssef Karim', 'avance', 'fr', 40, 700, 'brouillon', null, 2, null),
 
 ('Network Engineering', 'Network fundamentals', 'Omar Bennani', 'debutant', 'ar', 15, 250, 'publie', '2026-09-18', 3, 3.9),
 
@@ -49,7 +49,7 @@ VALUES
 
 ('Social Media', 'Social media strategies', 'Salma Idrissi', 'debutant', 'en', 12, 150, 'publie', '2026-11-10', 4, 3.7),
 
-('Content Marketing', 'Content creation strategies', 'Salma Idrissi', 'avance', 'ar', 25, 350, 'brouillon', NULL, 4, NULL),
+('Content Marketing', 'Content creation strategies', 'Salma Idrissi', 'avance', 'ar', 25, 350, 'brouillon', null, 4, null),
 
 ('SQL', 'Database manipulation', 'Nadia Mansouri', 'debutant', 'fr', 15, 0, 'publie', '2026-09-10', 5, 5.0),
 
@@ -57,7 +57,7 @@ VALUES
 
 ('Power BI', 'Data visualization', 'Nadia Mansouri', 'intermediaire', 'fr', 20, 300, 'publie', '2026-11-15', 5, 4.1),
 
-('Machine Learning', 'Predictive data models', 'Nadia Mansouri', 'avance', 'en', 45, 800, 'brouillon', NULL, 5, NULL),
+('Machine Learning', 'Predictive data models', 'Nadia Mansouri', 'avance', 'en', 45, 800, 'brouillon', null, 5, null),
 
 ('Project Management', 'Project planning', 'Hamza Fassi', 'debutant', 'ar', 15, 200, 'publie', '2026-09-30', 6, 4.2),
 
@@ -65,12 +65,13 @@ VALUES
 
 ('Leadership', 'Team leadership skills', 'Hamza Fassi', 'avance', 'en', 25, 450, 'publie', '2026-11-20', 6, 4.3),
 
-('Risk Management', 'Managing project risks', 'Hamza Fassi', 'avance', 'ar', 20, 350, 'publie', '2026-12-05', 6, NULL);
+('Risk Management', 'Managing project risks', 'Hamza Fassi', 'avance', 'ar', 20, 350, 'publie', '2026-12-05', 6, null);
 
-INSERT INTO users (name, email, password, role)
-VALUES ('Admin', 'admin@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS', 'admin');
+-- ajouter un admin et huit apprenants
+insert into users (name, email, password, role)
+values ('Admin', 'admin@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS', 'admin');
 
-INSERT INTO users (name, email, password) VALUES
+insert into users (name, email, password) values
 ('Salma', 'salma@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
 ('Karim', 'karim@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
 ('Lina', 'lina@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
@@ -80,7 +81,8 @@ INSERT INTO users (name, email, password) VALUES
 ('Sara', 'sara@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
 ('Mehdi', 'mehdi@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS');
 
-INSERT INTO lessons (course_id, title, position, duration_minutes) VALUES
+-- ajouter trois leçons par cours pour six cours publiés
+insert into lessons (course_id, title, position, duration_minutes) values
 (1, 'Les balises', 1, 10),
 (1, 'Les liens', 2, 15),
 (1, 'Les images', 3, 10),
@@ -100,7 +102,8 @@ INSERT INTO lessons (course_id, title, position, duration_minutes) VALUES
 (18, 'Insérer des données', 2, 10),
 (18, 'Filtrer les résultats', 3, 20);
 
-INSERT INTO enrollments (user_id, course_id, progress) VALUES
+-- ajouter vingt inscriptions
+insert into enrollments (user_id, course_id, progress) values
 (2, 1, 100), (2, 2, 75), (2, 3, 30), (2, 4, 10),
 (3, 1, 80),
 (4, 2, 50), (4, 3, 40), (4, 18, 20),

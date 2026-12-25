@@ -2,13 +2,14 @@
 session_start();
 require_once __DIR__ . '/config/database.php';
 
+// chercher un cours publié
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id) {
     exit('Cours introuvable');
 }
 
-$stmt = $pdo->prepare("SELECT title, description, instructor FROM courses
-                      WHERE id = :id AND status = 'publie'");
+$stmt = $pdo->prepare("select title, description, instructor from courses
+                      where id = :id and status = 'publie'");
 $stmt->execute(['id' => $id]);
 $cours = $stmt->fetch();
 
@@ -16,8 +17,9 @@ if (!$cours) {
     exit('Cours introuvable');
 }
 
-$stmt = $pdo->prepare('SELECT title, duration_minutes FROM lessons
-                       WHERE course_id = :id ORDER BY position');
+// afficher les leçons du cours dans l’ordre
+$stmt = $pdo->prepare('select title, duration_minutes from lessons
+                       where course_id = :id order by position');
 $stmt->execute(['id' => $id]);
 $lecons = $stmt->fetchAll();
 

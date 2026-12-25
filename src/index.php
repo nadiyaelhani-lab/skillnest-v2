@@ -3,20 +3,22 @@ session_start();
 require_once __DIR__ . '/config/database.php';
 
 $categorie = filter_input(INPUT_GET, 'category_id', FILTER_VALIDATE_INT);
-$categories = $pdo->query('SELECT id, name FROM categories ORDER BY name')->fetchAll();
+$categories = $pdo->query('select id, name from categories order by name')->fetchAll();
 
-$sql = "SELECT c.id, c.title, c.instructor, c.price, cat.name AS categorie
-        FROM courses c
-        INNER JOIN categories cat ON c.category_id = cat.id
-        WHERE c.status = 'publie'";
+// afficher les cours publiés avec leur catégorie
+$sql = "select c.id, c.title, c.instructor, c.price, cat.name AS categorie
+        from courses c
+        inner join categories cat on c.category_id = cat.id
+        where c.status = 'publie'";
 
 $params = [];
+// filtrer les cours par catégorie
 if ($categorie > 0) {
-    $sql .= ' AND c.category_id = :cat';
+    $sql .= ' and c.category_id = :cat';
     $params['cat'] = $categorie;
 }
 
-$sql .= ' ORDER BY c.title';
+$sql .= ' order by c.title';
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $cours = $stmt->fetchAll();

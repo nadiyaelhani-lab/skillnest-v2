@@ -1,49 +1,49 @@
-USE skillnest;
+use skillnest;
 
--- US 8 : Afficher les cours publiés avec leur catégorie.
-SELECT c.title, c.instructor, c.price, cat.name AS categorie
-FROM courses c
-INNER JOIN categories cat ON c.category_id = cat.id
-WHERE c.status = 'publie'
-ORDER BY c.title;
+-- us 8 : afficher les cours publiés avec leur catégorie
+select c.title, c.instructor, c.price, cat.name as categorie
+from courses c
+inner join categories cat on c.category_id = cat.id
+where c.status = 'publie'
+order by c.title;
 
--- US 8 : Afficher les leçons d'un cours dans l'ordre.
-SELECT c.title AS cours, l.position, l.title AS lecon, l.duration_minutes
-FROM lessons l
-INNER JOIN courses c ON l.course_id = c.id
-WHERE l.course_id = 1
-ORDER BY l.position;
+-- us 8 : afficher les leçons d'un cours dans l'ordre
+select c.title as cours, l.position, l.title as lecon, l.duration_minutes
+from lessons l
+inner join courses c on l.course_id = c.id
+where l.course_id = 1
+order by l.position;
 
--- US 8 : Afficher les cours d'un apprenant et sa progression.
-SELECT u.name, c.title, e.progress
-FROM enrollments e
-INNER JOIN users u ON e.user_id = u.id
-INNER JOIN courses c ON e.course_id = c.id
-WHERE u.email = 'salma@example.com';
+-- us 8 : afficher les cours d'un apprenant et sa progression
+select u.name, c.title, e.progress
+from enrollments e
+inner join users u on e.user_id = u.id
+inner join courses c on e.course_id = c.id
+where u.email = 'salma@example.com';
 
--- US 9 : Compter les inscrits par cours, y compris les cours sans inscrit.
-SELECT c.id, c.title, COUNT(e.id) AS inscrits
-FROM courses c
-LEFT JOIN enrollments e ON c.id = e.course_id
-GROUP BY c.id, c.title;
+-- us 9 : compter les inscrits par cours, y compris les cours sans inscrit
+select c.id, c.title, count(e.id) as inscrits
+from courses c
+left join enrollments e on c.id = e.course_id
+group by c.id, c.title;
 
--- US 9 : Calculer la durée totale des leçons de chaque cours.
-SELECT c.id, c.title, COALESCE(SUM(l.duration_minutes), 0) AS total_minutes
-FROM courses c
-LEFT JOIN lessons l ON c.id = l.course_id
-GROUP BY c.id, c.title;
+-- us 9 : calculer la durée totale des leçons de chaque cours
+select c.id, c.title, coalesce(sum(l.duration_minutes), 0) as total_minutes
+from courses c
+left join lessons l on c.id = l.course_id
+group by c.id, c.title;
 
--- US 9 : Afficher les apprenants inscrits à au moins deux cours.
-SELECT u.id, u.name, COUNT(e.id) AS nombre_cours
-FROM users u
-INNER JOIN enrollments e ON u.id = e.user_id
-WHERE u.role = 'apprenant'
-GROUP BY u.id, u.name
-HAVING COUNT(e.id) >= 2;
+-- us 9 : afficher les apprenants inscrits à au moins deux cours
+select u.id, u.name, count(e.id) as nombre_cours
+from users u
+inner join enrollments e on u.id = e.user_id
+where u.role = 'apprenant'
+group by u.id, u.name
+having count(e.id) >= 2;
 
--- US 10 : Comparer le compteur de la V1 avec les inscriptions réelles.
-SELECT c.id, c.title, c.enrolled AS students_count, COUNT(e.id) AS inscrits
-FROM courses c
-LEFT JOIN enrollments e ON c.id = e.course_id
-GROUP BY c.id, c.title, c.enrolled
-ORDER BY c.id;
+-- us 10 : comparer le compteur de la v1 avec les inscriptions réelles
+select c.id, c.title, c.enrolled as students_count, count(e.id) as inscrits
+from courses c
+left join enrollments e on c.id = e.course_id
+group by c.id, c.title, c.enrolled
+order by c.id;

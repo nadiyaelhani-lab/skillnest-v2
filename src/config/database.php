@@ -1,4 +1,5 @@
 <?php
+// se connecter à mysql avec pdo
 try {
     $pdo = new PDO('mysql:host=db;dbname=skillnest;charset=utf8mb4', 'student', 'skillnest_local', [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,

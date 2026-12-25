@@ -7,10 +7,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim(is_string($_POST['email'] ?? null) ? $_POST['email'] : '');
     $mdp = trim(is_string($_POST['password'] ?? null) ? $_POST['password'] : '');
 
-    $stmt = $pdo->prepare('SELECT id, password, role FROM users WHERE email = :email');
+    // chercher le compte par email
+    $stmt = $pdo->prepare('select id, password, role from users where email = :email');
     $stmt->execute(['email' => $email]);
     $user = $stmt->fetch();
 
+    // vérifier le mot de passe et garder l’id et le rôle en session
     if ($user && password_verify($mdp, $user['password'])) {
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user['id'];
