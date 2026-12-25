@@ -26,3 +26,17 @@ SELECT c.id, c.title, COUNT(e.id) AS inscrits
 FROM courses c
 LEFT JOIN enrollments e ON c.id = e.course_id
 GROUP BY c.id, c.title;
+
+-- US 9 : Calculer la durée totale des leçons de chaque cours.
+SELECT c.id, c.title, COALESCE(SUM(l.duration_minutes), 0) AS total_minutes
+FROM courses c
+LEFT JOIN lessons l ON c.id = l.course_id
+GROUP BY c.id, c.title;
+
+-- US 9 : Afficher les apprenants inscrits à au moins deux cours.
+SELECT u.id, u.name, COUNT(e.id) AS nombre_cours
+FROM users u
+INNER JOIN enrollments e ON u.id = e.user_id
+WHERE u.role = 'apprenant'
+GROUP BY u.id, u.name
+HAVING COUNT(e.id) >= 2;
