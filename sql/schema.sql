@@ -54,3 +54,15 @@ CREATE TABLE lessons (
     UNIQUE (course_id, position),
     FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
 );
+
+CREATE TABLE enrollments (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    course_id INT NOT NULL,
+    enrolled_at DATE NOT NULL DEFAULT (CURDATE()),
+    progress INT NOT NULL DEFAULT 0,
+    CONSTRAINT progression_valide CHECK (progress BETWEEN 0 AND 100),
+    UNIQUE (user_id, course_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE RESTRICT
+);
