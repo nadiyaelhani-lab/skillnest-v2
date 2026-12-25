@@ -44,3 +44,13 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT unique_email UNIQUE (email)
 );
+
+CREATE TABLE lessons (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    course_id INT NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    position INT NOT NULL CHECK (position > 0),
+    duration_minutes INT NOT NULL CHECK (duration_minutes > 0),
+    UNIQUE (course_id, position),
+    FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
+);
