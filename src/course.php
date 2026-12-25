@@ -1,0 +1,34 @@
+<?php
+require_once __DIR__ . '/config/database.php';
+
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+if (!$id) {
+    exit('Cours introuvable');
+}
+
+$stmt = $pdo->prepare("SELECT title, description, instructor FROM courses
+                      WHERE id = :id AND status = 'publie'");
+$stmt->execute(['id' => $id]);
+$cours = $stmt->fetch();
+
+if (!$cours) {
+    exit('Cours introuvable');
+}
+
+$stmt = $pdo->prepare('SELECT title, duration_minutes FROM lessons
+                       WHERE course_id = :id ORDER BY position');
+$stmt->execute(['id' => $id]);
+$lecons = $stmt->fetchAll();
+
+require_once __DIR__ . '/includes/header.php';
+?>
+<h1><?= htmlspecialchars($cours['title']) ?></h1>
+<p>Par <?= htmlspecialchars($cours['instructor']) ?></p>
+<p><?= htmlspecialchars($cours['description'] ?? '') ?></p>
+<h2>Leçons</h2>
+<ol>
+    <?php foreach ($lecons as $lecon): ?>
+        <li><?= htmlspecialchars($lecon['title']) ?> (<?= $lecon['duration_minutes'] ?> min)</li>
+    <?php endforeach; ?>
+</ol>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
