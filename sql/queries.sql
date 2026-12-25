@@ -13,3 +13,16 @@ FROM lessons l
 INNER JOIN courses c ON l.course_id = c.id
 WHERE l.course_id = 1
 ORDER BY l.position;
+
+-- US 8 : Afficher les cours d'un apprenant et sa progression.
+SELECT u.name, c.title, e.progress
+FROM enrollments e
+INNER JOIN users u ON e.user_id = u.id
+INNER JOIN courses c ON e.course_id = c.id
+WHERE u.email = 'salma@example.com';
+
+-- US 9 : Compter les inscrits par cours, y compris les cours sans inscrit.
+SELECT c.id, c.title, COUNT(e.id) AS inscrits
+FROM courses c
+LEFT JOIN enrollments e ON c.id = e.course_id
+GROUP BY c.id, c.title;
