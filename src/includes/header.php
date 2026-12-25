@@ -8,5 +8,11 @@
 <body>
 <nav>
     <a href="index.php">SkillNest · Catalogue</a>
+    <?php if (isset($_SESSION['user_id'])): ?>
+        <a href="logout.php">Déconnexion</a>
+    <?php else: ?>
+        <a href="register.php">Créer un compte</a>
+        <a href="login.php">Connexion</a>
+    <?php endif; ?>
 </nav>
 <main>

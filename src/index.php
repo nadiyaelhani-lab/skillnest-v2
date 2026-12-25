@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once __DIR__ . '/config/database.php';
 
 $categorie = filter_input(INPUT_GET, 'category_id', FILTER_VALIDATE_INT);
