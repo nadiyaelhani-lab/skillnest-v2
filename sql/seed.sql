@@ -66,3 +66,46 @@ VALUES
 ('Leadership', 'Team leadership skills', 'Hamza Fassi', 'avance', 'en', 25, 450, 'publie', '2026-11-20', 6, 4.3),
 
 ('Risk Management', 'Managing project risks', 'Hamza Fassi', 'avance', 'ar', 20, 350, 'publie', '2026-12-05', 6, NULL);
+
+INSERT INTO users (name, email, password, role)
+VALUES ('Admin', 'admin@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS', 'admin');
+
+INSERT INTO users (name, email, password) VALUES
+('Salma', 'salma@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
+('Karim', 'karim@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
+('Lina', 'lina@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
+('Yassine', 'yassine@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
+('Amal', 'amal@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
+('Omar', 'omar@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
+('Sara', 'sara@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS'),
+('Mehdi', 'mehdi@example.com', '$2y$10$Ya0VMkKQZJWbK1jwzEGGY.48TivFF1ckA0WatvZExWN2yzRBoQeLS');
+
+INSERT INTO lessons (course_id, title, position, duration_minutes) VALUES
+(1, 'Les balises', 1, 10),
+(1, 'Les liens', 2, 15),
+(1, 'Les images', 3, 10),
+(2, 'Les couleurs', 1, 10),
+(2, 'Les marges', 2, 12),
+(2, 'Les bordures', 3, 8),
+(3, 'Les variables', 1, 15),
+(3, 'Les conditions', 2, 20),
+(3, 'Les boucles', 3, 25),
+(4, 'Afficher un texte', 1, 10),
+(4, 'Les tableaux', 2, 20),
+(4, 'Les formulaires', 3, 25),
+(13, 'Les images Docker', 1, 10),
+(13, 'Les conteneurs', 2, 15),
+(13, 'Les volumes', 3, 20),
+(18, 'Créer une table', 1, 15),
+(18, 'Insérer des données', 2, 10),
+(18, 'Filtrer les résultats', 3, 20);
+
+INSERT INTO enrollments (user_id, course_id, progress) VALUES
+(2, 1, 100), (2, 2, 75), (2, 3, 30), (2, 4, 10),
+(3, 1, 80),
+(4, 2, 50), (4, 3, 40), (4, 18, 20),
+(5, 4, 10), (5, 13, 60),
+(6, 1, 100), (6, 2, 90), (6, 4, 35), (6, 18, 15),
+(7, 13, 50),
+(8, 1, 75), (8, 3, 50), (8, 18, 25),
+(9, 4, 0), (9, 18, 10);
