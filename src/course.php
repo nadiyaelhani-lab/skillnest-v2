@@ -28,6 +28,12 @@ require_once __DIR__ . '/includes/header.php';
 <h1><?= htmlspecialchars($cours['title']) ?></h1>
 <p>Par <?= htmlspecialchars($cours['instructor']) ?></p>
 <p><?= htmlspecialchars($cours['description'] ?? '') ?></p>
+<?php if (isset($_SESSION['user_id']) && $_SESSION['role'] === 'apprenant'): ?>
+    <form method="post" action="enroll.php">
+        <input type="hidden" name="course_id" value="<?= $id ?>">
+        <button>S'inscrire</button>
+    </form>
+<?php endif; ?>
 <h2>Leçons</h2>
 <ol>
     <?php foreach ($lecons as $lecon): ?>

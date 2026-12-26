@@ -9,6 +9,9 @@
 <nav>
     <a href="index.php">SkillNest · Catalogue</a>
     <?php if (isset($_SESSION['user_id'])): ?>
+        <?php if ($_SESSION['role'] === 'apprenant'): ?>
+            <a href="my-courses.php">Mes cours</a>
+        <?php endif; ?>
         <a href="logout.php">Déconnexion</a>
     <?php else: ?>
         <a href="register.php">Créer un compte</a>
