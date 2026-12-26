@@ -8,7 +8,7 @@ Prenons le cours HTML. Comment le retrouver dans le catalogue, afficher ses troi
 
 Un acteur représente un rôle. Un cas d’utilisation décrit ce que cette personne veut faire avec l’application. Le visiteur consulte le catalogue, filtre les cours et ouvre une fiche. L’apprenant peut aussi se connecter et se déconnecter.
 
-Dans le [diagramme](cas-utilisation.png), le rectangle délimite SkillNest. Les liens vers « Se connecter » indiquent les actions qui demandent une authentification. S’inscrire à un cours, consulter ses cours et ajouter un cours sont des objectifs du modèle cible. Créer son compte crée uniquement une ligne dans `users`.
+Dans le [diagramme](cas-utilisation.png), le rectangle délimite SkillNest. Les liens vers « Se connecter » indiquent les actions qui demandent une authentification. L’apprenant peut s’inscrire et consulter ses cours. Seul l’administrateur peut ajouter un cours. Créer son compte crée uniquement une ligne dans `users`.
 
 ## 2. ERD et contraintes
 
@@ -70,7 +70,19 @@ PHP vérifie le nom, le format de l’email et la longueur du mot de passe. En c
 4. L’[en-tête commun](../src/includes/header.php) affiche le lien adapté à la session
 5. [logout.php](../src/logout.php) vide la session, la détruit et redirige vers le catalogue
 
-Une session permet de reconnaître la personne connectée. Pour réserver une page à un administrateur, le serveur doit aussi vérifier son rôle avant toute action.
+Une session permet de reconnaître la personne connectée. Le serveur utilise ensuite son rôle pour décider quelles actions sont autorisées.
+
+### Suivre une inscription
+
+Le bouton de la fiche transmet uniquement l’identifiant du cours par POST. [enroll.php](../src/enroll.php) lit l’identifiant de l’apprenant dans la session et insère une ligne uniquement si le cours est publié. La contrainte unique bloque une deuxième inscription. Le code MySQL 1062 permet alors d’afficher un message clair.
+
+[my-courses.php](../src/my-courses.php) relie les trois tables avec deux jointures et filtre sur l’utilisateur connecté. La page lit le message de session puis l’efface avec `unset`. Il apparaît donc une seule fois. [Voir le résultat](mes-cours.png).
+
+### Réserver la création de cours à l’administrateur
+
+Le lien apparaît dans la navigation de l’administrateur. Même en ouvrant directement [le formulaire](../src/admin/course-form.php), le serveur vérifie le rôle avant de lire les champs. Une redirection suivie de `exit` arrête le traitement pour un visiteur ou un apprenant.
+
+Les catégories viennent de la base. Le serveur vérifie notamment que la catégorie existe, que la durée est positive et que le prix est positif ou nul. Si les valeurs sont valides, une requête préparée ajoute le cours et la page redirige vers le catalogue. [Voir le formulaire](ajout-cours.png).
 
 ## 8. Injection SQL
 
